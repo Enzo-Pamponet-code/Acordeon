@@ -17,10 +17,11 @@ def print_(prompt, color, title_color = None,value=30, return_str = False ):
 
 def public_interface():
     title = print_('Sistema Acordeon', 'blue', 'purple', 70,return_str=True)
-    string = '''1 - Gatilhos
-2 - Dias que você ficou sem fazer o vicio
-3 - Diário de responsabilidade
-4 - Seu XP'''
+    string = '''[yellow][blue]1[/] - Gatilhos :gun:
+[blue]2[/] - Dias que você ficou sem fazer o vicio :fire:
+[blue]3[/] - Diário de responsabilidade :book:
+[blue]4[/] - Seu XP :green_circle:
+[blue]5[/] - Adicionar vícios para ser retirados :prohibited:[/]'''
     everyone = f'{title}\n{string}'
     painel = Panel(everyone, expand=False)
     print(painel)
@@ -39,6 +40,10 @@ data DATE,
 texto TEXT)''')
         curso.execute('''CREATE TABLE IF NOT EXISTS Xp
         (experiencia REAL, nome TEXT)''')
+        curso.execute('''CREATE TABLE IF NOT EXISTS vicios
+        (nome TEXT, criados DATE)''')
+        curso.execute('''CREATE TABLE IF NOT EXISTS dias_exe
+        (data DATE)''')
 
 def banco_(prompt, parametro = None):
     with sqlite3.Connection('dados.db') as banco:
@@ -128,11 +133,12 @@ def limitador(prompt, minimo= 1, maximo=3):
 
 
 
-def experiencia():
+def experiencia(inp):
     def ini():
-        inicio = buscar('inicio', 'nome', 'ofensiva').fetchall()[0][1]
-        istr = datetime.fromisoformat(f'{int(inicio[6:10])}-{int(inicio[3:5])}-{int(inicio[0:2])}').date()
-        return istr
+        while True:
+            inicio = buscar(f'inicio [{inp}]', 'nome', 'ofensiva').fetchall()[0][1]
+            istr = datetime.fromisoformat(f'{inicio[6:10]}-{inicio[3:5]}-{inicio[0:2]}').date()
+            return istr
     def tod():
         today = date.today()
         return today

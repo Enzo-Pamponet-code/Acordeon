@@ -1,8 +1,11 @@
 from rich import print
 from rich.panel import Panel
+
+from classes import ofensiva
 from classes.diario import Diario
 from classes.gatilhos import Gatilhos
 from classes.ofensiva import Ofensiva
+from classes.vicios import Vicios
 from classes.xp import Xp
 from funcoes import create, public_interface, limitador
 
@@ -11,12 +14,13 @@ def system():
     create()
     try:
         while True:
+            print(f'{Ofensiva().dias_exe()["ofensiva_atual"]} dias de ofensiva :fire:')
             public_interface()
-            pergunta = limitador('Escolha um entre as opções: ', maximo=4)
+            pergunta = limitador('Escolha um entre as opções: ', maximo=5)
             print('\n'*50)
             if pergunta == 1:
                 painel = Panel('''1. Salvar
-    2. Buscar''')
+2. Buscar''')
                 print(painel)
                 pergunta = limitador('Escolha um entre as opções: ', maximo=2)
                 if pergunta == 1:
@@ -25,8 +29,8 @@ def system():
                     Gatilhos().busca()
             elif pergunta == 2:
                 painel = Panel('''1. inicio
-    2. Quebra de ofensiva
-    3. Dias de ofensiva''')
+2. Quebra de ofensiva
+3. Dias de ofensiva''')
                 print(painel)
                 pergunta = limitador('Escolha um entre as opções: ')
                 if pergunta == 1:
@@ -37,7 +41,7 @@ def system():
                     Ofensiva().dias()
             elif pergunta == 3:
                 painel = Panel('''1. Escrever
-    2. Ler''')
+2. Ler''')
                 print(painel)
                 pergunta = limitador('Escolha um entre as opções: ', maximo=2)
                 if pergunta == 1:
@@ -47,6 +51,8 @@ def system():
             elif pergunta == 4:
                 Xp().interface()
                 input('Aperte ENTER: ')
+            elif pergunta == 5:
+                Vicios().insert()
             print('\n' * 50)
     except KeyboardInterrupt:
         print('\n[blue]Adeus![/]')
