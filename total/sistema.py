@@ -1,7 +1,6 @@
+import os
 from rich import print
 from rich.panel import Panel
-
-from classes import ofensiva
 from classes.diario import Diario
 from classes.gatilhos import Gatilhos
 from classes.ofensiva import Ofensiva
@@ -17,7 +16,7 @@ def system():
             print(f'{Ofensiva().dias_exe()["ofensiva_atual"]} dias de ofensiva :fire:')
             public_interface()
             pergunta = limitador('Escolha um entre as opções: ', maximo=5)
-            print('\n'*50)
+            os.system('cls' if os.name == 'nt' else 'clear')
             if pergunta == 1:
                 painel = Panel('''1. Salvar
 2. Buscar''')
@@ -53,6 +52,6 @@ def system():
                 input('Aperte ENTER: ')
             elif pergunta == 5:
                 Vicios().insert()
-            print('\n' * 50)
+            os.system('cls' if os.name == 'nt' else 'clear')
     except KeyboardInterrupt:
         print('\n[blue]Adeus![/]')
